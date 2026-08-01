@@ -1,0 +1,11 @@
+services:
+  callisheet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: callisheet:latest
+    container_name: callisheet
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
+

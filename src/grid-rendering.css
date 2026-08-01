@@ -1,0 +1,47 @@
+/*
+ * 使用边框绘制辅助线，避免 html2canvas 将透明 CSS 渐变渲染成色块。
+ * 此文件必须在主样式之后加载。
+ */
+.grid-米字格 b,
+.grid-九宫格 b {
+  background: none;
+}
+
+.grid-米字格 b::before,
+.grid-米字格 b::after,
+.grid-九宫格 b::before,
+.grid-九宫格 b::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.grid-米字格 b::before,
+.grid-米字格 b::after {
+  width: 141.42%;
+  left: -20.71%;
+  top: 50%;
+  border-top: 1px solid #b9847a45;
+  transform-origin: center;
+}
+
+.grid-米字格 b::before {
+  transform: rotate(45deg);
+}
+
+.grid-米字格 b::after {
+  transform: rotate(-45deg);
+}
+
+.grid-九宫格 b::before {
+  inset: 0 33.333%;
+  border-left: 1px solid #b9847a45;
+  border-right: 1px solid #b9847a45;
+}
+
+.grid-九宫格 b::after {
+  inset: 33.333% 0;
+  border-top: 1px solid #b9847a45;
+  border-bottom: 1px solid #b9847a45;
+}
